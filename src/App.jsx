@@ -2,13 +2,13 @@ import ProjectManager from "./components/ProjectManager";
 import UnselectedProject from "./components/UnselectedProject";
 import CreateProjectForm from "./components/CreateProjectForm.jsx";
 import ProjectDetails from "./components/ProjectDetails.jsx";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 const TEST_PROJECTS = [
   {
     id: "1",
     title: "Test Project 1",
-    description: "My no. 1 project, created for testing purposes.",
+    description: "My no. 1 project, created for testing purposes. \n\nThis description has multiple lines.",
     dueDate: new Date(),
     tasks: [
       {
@@ -44,12 +44,21 @@ function App() {
       description,
       dueDate: "string" === typeof dueDate ? new Date(dueDate) : dueDate,
       tasks: []
-    } ])
+    } ]);
     setCreateProject(false);
   };
 
   const handleCancelCreateProject = () => {
     setCreateProject(false);
+  };
+
+  const handleTasksUpdated = (projectId, tasks) => {
+    setProjects(oldProjects => oldProjects.map(project => {
+      if (project.id === projectId) {
+        return { ...project, tasks };
+      }
+      return project;
+    }));
   };
 
   return (
@@ -58,12 +67,13 @@ function App() {
       <ProjectManager
         projects={projects}
         requestNewProject={() => setCreateProject(true)}
+        onProjectSelected={setSelectedProject}
       />
 
       {/* Content Section */}
       <section className="mt-24 text-center w-2/3">
-        {/*{!createProject && <UnselectedProject requestNewProject={() => setCreateProject(true)} />}*/}
-        {!createProject && <ProjectDetails project={projects[0]}/>}
+        {!createProject && selectedProject === null && <UnselectedProject requestNewProject={() => setCreateProject(true)} />}
+        {!createProject && selectedProject !== null && <ProjectDetails project={projects[selectedProject]} onTasksUpdated={handleTasksUpdated}/>}
 
         {createProject && <CreateProjectForm
           onCreateProject={handleCreateProject}

@@ -1,4 +1,4 @@
-export default function ProjectManager({ projects, requestNewProject }) {
+export default function ProjectManager({ projects, requestNewProject, onProjectSelected }) {
   return (
     <aside className="w-1/3 px-8 py-16 bg-stone-900 text-stone-50 md:w-72 rounded-r-xl">
       <h2 className="mb-8 font-bold uppercase md:text-xl text-stone-200">Your Projects</h2>
@@ -12,7 +12,11 @@ export default function ProjectManager({ projects, requestNewProject }) {
         {projects.map(project => (
           <li key={project.id} className="flex justify-between my-4">
             {/* Selected text color is the same as hover. */}
-            <button className="text-stone-400 hover:text-stone-200">{project.title}</button>
+            <button
+              onClick={() => onProjectSelected(projects.indexOf(project))}
+              className="text-stone-400 hover:text-stone-200">
+              {project.title}
+            </button>
           </li>
         ))}
       </ul>
