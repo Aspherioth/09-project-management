@@ -7,25 +7,29 @@ import { useState } from "react";
 const TEST_PROJECTS = [
   {
     id: "1",
-    title: "Test Project 1",
-    description: "My no. 1 project, created for testing purposes. \n\nThis description has multiple lines.",
+    title: "Learn the Basics",
+    description: "Start learning React from the basics.",
     dueDate: new Date(),
     tasks: [
       {
-        id: "1.1",
-        text: "Task 1.1"
+          id: "1.1",
+          text: "React Components"
+      },
+      {
+          id: "1.2",
+          text: "React State Management"
       },
     ]
   },
   {
     id: "2",
-    title: "Test Project 2",
-    description: "My no. 2 project, created for testing purposes.",
+    title: "React Practice Projects",
+    description: "Test your knowledge with some practice projects.",
     dueDate: new Date(),
     tasks: [
       {
         id: "2.1",
-        text: "Task 2.1"
+        text: "Project Manager"
       },
     ]
   }
